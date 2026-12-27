@@ -1,0 +1,203 @@
+import type { Category, InputProfile, WorkflowPack } from '../types.ts';
+
+export const CATEGORIES: Category[] = [
+  {
+    id: 'quick-starts',
+    name: 'Quick Starts & Scaffolds',
+    description: 'Easy-to-understand project starters for websites, marketplaces, booking tools, dashboards, and MVPs.',
+    icon: 'zap',
+    sortOrder: 0,
+  },
+  {
+    id: 'software-development',
+    name: 'Software Development',
+    description: 'Planning, refactoring, debugging, code review, API contracts, and technical documentation.',
+    icon: 'code',
+    sortOrder: 1,
+  },
+  {
+    id: 'architecture-systems',
+    name: 'Architecture & Systems',
+    description: 'Design trade-offs, ADRs, scaling limits, event flows, migrations, and cost modeling.',
+    icon: 'layers',
+    sortOrder: 2,
+  },
+  {
+    id: 'testing-quality',
+    name: 'Testing & Quality',
+    description: 'Test strategy, edge-case matrices, fixtures, regression triage, and load validation.',
+    icon: 'check',
+    sortOrder: 3,
+  },
+  {
+    id: 'security-privacy',
+    name: 'Security & Privacy',
+    description: 'Threat modeling, secure code review, incident response, privacy audits, and access checks.',
+    icon: 'shield',
+    sortOrder: 4,
+  },
+  {
+    id: 'devops-cloud',
+    name: 'DevOps & Cloud',
+    description: 'CI/CD pipelines, release runbooks, observability, IaC reviews, and cloud spend control.',
+    icon: 'cloud',
+    sortOrder: 5,
+  },
+  {
+    id: 'data-ai-ml',
+    name: 'Data, AI & ML',
+    description: 'Data modeling, SQL tuning, evaluation harnesses, RAG architecture, and prompt audits.',
+    icon: 'database',
+    sortOrder: 6,
+  },
+  {
+    id: 'research-analysis',
+    name: 'Research & Analysis',
+    description: 'Question framing, synthesis, source verification, study design, and executive briefs.',
+    icon: 'search',
+    sortOrder: 7,
+  },
+  {
+    id: 'product-design',
+    name: 'Product & Design',
+    description: 'Feature specs, discovery interviews, UX microcopy, prioritization, and accessibility checks.',
+    icon: 'compass',
+    sortOrder: 8,
+  },
+  {
+    id: 'business-operations',
+    name: 'Business Operations',
+    description: 'SOPs, process mapping, vendor selection, KPI trees, risk registers, and facilitation.',
+    icon: 'briefcase',
+    sortOrder: 9,
+  },
+  {
+    id: 'go-to-market',
+    name: 'Go-to-Market',
+    description: 'Positioning, buyer segments, launch briefs, competitive cards, and objection handling.',
+    icon: 'trending',
+    sortOrder: 10,
+  },
+];
+
+export const INITIAL_PROFILES: InputProfile[] = [
+  {
+    id: 'profile-startup',
+    name: 'Fast-moving startup',
+    description: 'Small TypeScript team shipping weekly with pragmatic trade-offs.',
+    values: {
+      stack: 'TypeScript / Node.js / React',
+      language: 'TypeScript',
+      audience: 'Technical founders and product engineers',
+      teamSize: '2-4 engineers',
+      timeline: '2 weeks',
+      tone: 'Direct and practical',
+    },
+    updatedAt: '2026-12-27T09:00:00.000Z',
+  },
+  {
+    id: 'profile-enterprise',
+    name: 'Enterprise engineering',
+    description: 'Multi-team organization with formal reviews, uptime SLAs, and compliance gates.',
+    values: {
+      stack: 'Java / Spring Boot / PostgreSQL',
+      language: 'Java',
+      audience: 'Senior engineers and architecture reviewers',
+      teamSize: '10+ engineers',
+      timeline: '1 quarter',
+      tone: 'Formal and thorough',
+    },
+    updatedAt: '2026-12-27T09:00:00.000Z',
+  },
+  {
+    id: 'profile-research',
+    name: 'Evidence-first research',
+    description: 'Structured synthesis with explicit confidence levels and source tracking.',
+    values: {
+      audience: 'Research colleagues and leadership',
+      tone: 'Precise and evidence-led',
+      depth: 'Deep dive',
+      citationStyle: 'Inline references with links',
+    },
+    updatedAt: '2026-12-27T09:00:00.000Z',
+  },
+];
+
+export const INITIAL_WORKFLOW_PACKS: WorkflowPack[] = [
+  {
+    id: 'pack-quick-starts',
+    name: 'Scaffold a new project fast',
+    description: 'Plain-language starters to kick off a company website, e-commerce marketplace, landing page, booking app, or admin dashboard.',
+    categoryId: 'quick-starts',
+    promptIds: [
+      'quick-ecommerce-marketplace',
+      'quick-company-website',
+      'quick-saas-landing',
+      'quick-booking-app',
+      'quick-dashboard-app',
+    ],
+  },
+  {
+    id: 'pack-ship-feature',
+    name: 'Ship a feature end to end',
+    description: 'Move from a rough request to build plan, trade-off review, test matrix, threat model, and release checklist.',
+    categoryId: null,
+    promptIds: [
+      'dev-implementation-plan',
+      'arch-design-tradeoffs',
+      'test-strategy-matrix',
+      'sec-threat-model',
+      'devops-release-runbook',
+    ],
+  },
+  {
+    id: 'pack-research-brief',
+    name: 'Run a research brief',
+    description: 'Frame the core question, synthesize findings, verify claims, test hypotheses, and outline the final report.',
+    categoryId: 'research-analysis',
+    promptIds: [
+      'res-question-framer',
+      'res-literature-synthesis',
+      'res-source-verifier',
+      'res-hypothesis-builder',
+      'res-executive-brief',
+    ],
+  },
+  {
+    id: 'pack-launch-product',
+    name: 'Launch a product',
+    description: 'Clarify positioning, define segments, write messaging, plan the campaign, and equip sales teams.',
+    categoryId: 'go-to-market',
+    promptIds: [
+      'gtm-positioning-statement',
+      'gtm-audience-segments',
+      'gtm-messaging-matrix',
+      'gtm-campaign-brief',
+      'gtm-sales-objections',
+    ],
+  },
+  {
+    id: 'pack-incident-response',
+    name: 'Incident response kit',
+    description: 'Triage severity, communicate cleanly with stakeholders, write a blameless postmortem, and harden regressions.',
+    categoryId: null,
+    promptIds: [
+      'sec-incident-triage',
+      'sec-incident-comms',
+      'devops-postmortem',
+      'test-regression-triage',
+    ],
+  },
+  {
+    id: 'pack-ops-bottleneck',
+    name: 'Fix an operational bottleneck',
+    description: 'Map handoffs, draft a repeatable SOP, align KPIs, and plan team adoption.',
+    categoryId: 'business-operations',
+    promptIds: [
+      'ops-process-map',
+      'ops-sop-writer',
+      'ops-kpi-tree',
+      'ops-change-plan',
+    ],
+  },
+];

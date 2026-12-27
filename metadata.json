@@ -1,0 +1,6 @@
+{
+  "name": "PromptArchitect",
+  "description": "An AI prompt library for saving, organizing, versioning, and testing prompts with integrated Gemini API execution, structured variable intake, master prompt wizard, playground, and stack scaffolding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
